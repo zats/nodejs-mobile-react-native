@@ -20,6 +20,8 @@ Universal binaries are included in the plugin, so you can run in both iOS simula
 +platform :ios, 13
 ```
 
+For iOS native-module rebuild/sign steps, `nodejs-mobile-react-native` now requires Node.js major `>=20` to be available from Xcode build scripts.
+
 ### Android
 
 You may need to open your app's `/android` folder in `Android Studio`, so that it detects, downloads and cofigures requirements that might be missing, like the `NDK` and `CMake` to build the native code part of the project.
@@ -69,6 +71,8 @@ Node modules can be added to the project using `npm install` inside `nodejs-asse
 On Linux and macOS, there is support for building modules that contain native code.
 
 The plugin automatically detects native modules inside your `nodejs-project` folder by searching for `.gyp` files. It's recommended to have the build prerequisites mentioned in `nodejs-mobile` for [Android](https://github.com/nodejs-mobile/nodejs-mobile#prerequisites-to-build-the-android-library-on-linux-ubuntudebian) and [iOS](https://github.com/nodejs-mobile/nodejs-mobile#prerequisites-to-build-the-ios-framework-library-on-macos). For Android it's also recommended that you set the `ANDROID_NDK_HOME` environment variable in your system.
+
+When building native modules for iOS, ensure Node.js major `>=20` is available to Xcode (`.xcode.env`, `.xcode.env.local`, or shell environment).
 
 Building native modules for Android can take a long time, since it depends on building a standalone NDK toolchain for each required architecture. The resulting `.node` binaries are then included in the final application in a separate asset path for each architecture and the correct one will be chosen at runtime.
 

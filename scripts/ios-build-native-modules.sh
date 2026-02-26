@@ -8,11 +8,11 @@ if [ -f ./.xcode.env.local ]; then
   source "./.xcode.env.local";
 fi
 
-DESIRED_NODE_VERSION="18"
+MINIMUM_NODE_VERSION="20"
 CURRENT_NODE_VERSION="$(node -p "process.versions.node.split('.')[0]")"
-if [ "$CURRENT_NODE_VERSION" -ne "$DESIRED_NODE_VERSION" ]; then
-  echo "nodejs-mobile-react-native requires Node.js version \
-$DESIRED_NODE_VERSION accessible from Xcode, but found \
+if [ "$CURRENT_NODE_VERSION" -lt "$MINIMUM_NODE_VERSION" ]; then
+  echo "nodejs-mobile-react-native requires Node.js version >= \
+$MINIMUM_NODE_VERSION accessible from Xcode, but found \
 $(node -p 'process.versions.node')"
   exit 1
 fi

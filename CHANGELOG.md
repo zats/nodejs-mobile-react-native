@@ -6,6 +6,7 @@
 </tr>
 <tr>
 <td>
+<a href="#22.9.0">22.9.0</a><br/>
 <a href="#18.20.4">18.20.4</a><br/>
 <a href="#18.17.8">18.17.8</a><br/>
 <a href="#18.17.7">18.17.7</a><br/>
@@ -55,8 +56,19 @@
 </tr>
 </table>
 
+<a id="22.9.0"></a>
+## 2026-02-26, Version 22.9.0 (Current)
+
+### Notable Changes
+
+* ios: update `nodejs-mobile` binaries and `libnode` headers to `v22.9.0`
+* ios: allow Node.js host version `>=20` for native module build and sign scripts
+* ios: runtime source branch `update22-9-0` (`nodejs-mobile` commit `106c51f95d55`)
+* ios: release is validated for iOS paths only; Android runtime artifacts remain at previous line
+
+
 <a id="18.20.4"></a>
-## 2024-10-07, Version 18.20.4 (Current)
+## 2024-10-07, Version 18.20.4
 
 ### Notable Changes
 
